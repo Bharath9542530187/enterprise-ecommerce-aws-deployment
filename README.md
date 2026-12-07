@@ -1,4 +1,4 @@
- # ☁️ Enterprise E-Commerce AWS Deployment
+# ☁️ Enterprise E-Commerce AWS Deployment
 
 <div align="center">
 
@@ -83,6 +83,60 @@ The project covers the following AWS services:
 | AWS Cost Explorer | Analyze AWS costs |
 
 *AWS services will be documented as they are implemented. Planned services will not be presented as completed deployments.*
+
+## 🏗️ Planned Deployment Architecture
+
+The following diagram represents the target architecture for the project. It is a design plan, not a statement that every resource has already been deployed.
+
+```mermaid
+flowchart TB
+    U[Customers] --> IGW[Internet Gateway]
+    IGW --> ALB[Application Load Balancer]
+
+    subgraph VPC[Amazon VPC - 10.0.0.0/16]
+        subgraph PUB[Public Subnets - Multiple AZs]
+            ALB
+            NAT[NAT Gateway]
+        end
+
+        subgraph PRIV[Private Subnets - Multiple AZs]
+            ASG[EC2 Application Tier - Auto Scaling]
+            DB[(MySQL Database Tier)]
+        end
+
+        ASG --> DB
+        NAT -. Outbound internet access .-> ASG
+    end
+
+    ASG --> CW[CloudWatch Monitoring]
+    VPC --> CT[CloudTrail Audit Events]
+    CW --> SNS[SNS Alerts]
+    DB -. Planned backup .-> S3[Amazon S3 - Backups and Files]
+```
+
+### Planned Network Layout
+
+| Resource | CIDR / Configuration | Purpose |
+|---|---|---|
+| VPC | 10.0.0.0/16 | Main isolated AWS network |
+| Public Subnet 1 | 10.0.1.0/24 | Public-facing load balancer and network resources |
+| Public Subnet 2 | 10.0.2.0/24 | Public-facing resources in another Availability Zone |
+| Private Subnet 1 | 10.0.3.0/24 | Private application/database tier |
+| Private Subnet 2 | 10.0.4.0/24 | Private application/database tier in another Availability Zone |
+| AWS Region | ap-southeast-2 (Sydney) | Planned deployment region |
+
+### Intended Request Flow
+
+1. Customers access the application through the internet.
+2. The Internet Gateway provides internet connectivity to the VPC.
+3. The Application Load Balancer receives incoming web requests in the public subnets.
+4. The load balancer forwards requests to EC2 application instances in the private subnets.
+5. The application tier communicates with the MySQL database tier over private networking.
+6. A NAT Gateway is planned for outbound internet access from private resources when required.
+7. CloudWatch, CloudTrail, and SNS are planned for monitoring, auditing, and notifications.
+8. Amazon S3 is planned for backup and application-related file storage.
+
+*Subnet CIDRs and resource placement are design targets and may be adjusted during implementation. The database hosting option will be documented once selected.*
 
 ## 📂 Project Structure
 
