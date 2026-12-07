@@ -1,45 +1,49 @@
- # Enterprise E-Commerce AWS Deployment
+ # ☁️ Enterprise E-Commerce AWS Deployment
 
 <div align="center">
 
+<img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white" />
 <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" />
 <img src="https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white" />
-<img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white" />
-<img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
-<img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
+<img src="https://img.shields.io/badge/Cloud_Infrastructure-AWS-orange?style=for-the-badge" />
 
-### Enterprise E-Commerce Application
+### Deploying an E-Commerce Application on AWS
 
-A PHP and MySQL-based online shopping application, deployed as an AWS cloud infrastructure project.
+A cloud infrastructure project focused on hosting an existing PHP and MySQL e-commerce application using AWS services, with an emphasis on scalability, availability, security, monitoring, and cost management.
 
 </div>
 
 ---
 
+## 🎯 Project Overview
+
+This project focuses on deploying an existing PHP-based e-commerce application on Amazon Web Services (AWS).
+
+The application provides customer shopping functionality and administrative management. The primary focus of this project is designing, configuring, deploying, and managing the AWS cloud infrastructure required to host the application.
+
+**Project focus:**
+- AWS infrastructure provisioning and configuration
+- Web application hosting on EC2
+- Network architecture using Amazon VPC
+- Load balancing and Auto Scaling
+- Cloud monitoring and security
+- Backup and cost management
+
 ## 🛍️ Application Features
 
-### Customer storefront
-- Browse products, categories, brands, and product details.
-- Add products to a shopping cart.
+### Customer Storefront
+- Browse products, categories, and brands.
 - Customer registration and login.
+- Add products to the shopping cart.
 - Manage profile and delivery information.
 - Place orders and view order history.
-- Cancel eligible orders.
 
-### Staff portal
-- Staff dashboard.
-- Manage customer orders.
+### Administration Portal
+- Administrative dashboard.
 - Manage products and inventory.
-- View customer information.
-- Manage categories, brands, partners, and team information.
-
-### Administrator portal
-- Administration dashboard.
-- Create, edit, and delete users.
-- Manage Admin, Staff, and Client roles.
-- Manage products, categories, and brands.
-- Manage orders and customers.
-- Monitor inventory, revenue, and registered users.
+- Manage customer orders.
+- Manage user accounts and roles.
+- Monitor inventory and application information.
 
 ## 💻 Technology Stack
 
@@ -47,12 +51,38 @@ A PHP and MySQL-based online shopping application, deployed as an AWS cloud infr
 |---|---|
 | PHP 8+ | Backend application |
 | MySQL | Database |
-| HTML5 | Page structure |
-| CSS3 | Styling |
-| JavaScript | Frontend functionality |
-| Bootstrap Icons | Interface icons |
+| HTML5, CSS3, JavaScript | Frontend |
 | Apache | Web server |
-| AWS | Cloud hosting and infrastructure |
+| Amazon EC2 | Application hosting |
+| Amazon VPC | Network isolation |
+| Application Load Balancer | Traffic distribution |
+| AWS IAM | Access management |
+| Amazon CloudWatch | Monitoring |
+| AWS CloudTrail | Activity auditing |
+
+## ☁️ AWS Infrastructure
+
+The project covers the following AWS services:
+
+| AWS Service | Purpose |
+|---|---|
+| Amazon EC2 | Host the e-commerce application |
+| Amazon VPC | Create an isolated cloud network |
+| Public and Private Subnets | Organize network resources |
+| Internet Gateway | Provide internet connectivity |
+| NAT Gateway | Allow private resources outbound internet access |
+| Application Load Balancer | Distribute incoming application traffic |
+| Auto Scaling | Adjust application capacity |
+| IAM | Manage permissions and access |
+| Security Groups | Control inbound and outbound traffic |
+| Amazon S3 | Store backups and application-related files |
+| Amazon CloudWatch | Monitor infrastructure and metrics |
+| AWS CloudTrail | Track AWS account activity |
+| Amazon SNS | Send notifications and alerts |
+| AWS Budgets | Monitor cloud spending |
+| AWS Cost Explorer | Analyze AWS costs |
+
+*AWS services will be documented as they are implemented. Planned services will not be presented as completed deployments.*
 
 ## 📂 Project Structure
 
@@ -60,7 +90,7 @@ A PHP and MySQL-based online shopping application, deployed as an AWS cloud infr
 enterprise-ecommerce-aws-deployment/
 ├── actions/
 ├── admin/
-├── assests/
+├── assets/
 ├── config/
 ├── db/
 ├── includes/
@@ -73,9 +103,11 @@ enterprise-ecommerce-aws-deployment/
 
 ## 🗄️ Database
 
-The application uses a MySQL database named `ecommerce`.
+The application uses MySQL with a database named `ecommerce`.
 
-SQL file: `db/ecommerce.sql`
+SQL file:
+
+`db/ecommerce.sql`
 
 Main database tables include:
 - users
@@ -88,35 +120,37 @@ Main database tables include:
 - team
 - partners
 
-**Important:** Import the SQL file into a fresh test database. It contains a statement that drops an existing database named `ecommerce`.
+**Important:** The SQL file contains a database-drop statement. Import it only into a fresh test database.
 
-## ☁️ AWS Deployment Project
+## 🔐 Security and Monitoring
 
-The objective of this project is to deploy and host the existing e-commerce application using AWS infrastructure.
+The infrastructure project focuses on:
 
-Planned infrastructure areas include:
-- Amazon EC2
-- Amazon VPC and subnets
-- Application Load Balancer
-- Auto Scaling
-- IAM and security groups
-- Amazon CloudWatch
-- AWS CloudTrail
-- Amazon S3
-- AWS SNS
-- AWS Budgets and Cost Explorer
+- IAM permissions and access control.
+- Security group configuration.
+- Public and private subnet separation.
+- CloudTrail activity monitoring.
+- CloudWatch metrics and alarms.
+- SNS notifications.
+- Database credential protection.
+- Backup and recovery planning.
+- AWS cost monitoring.
 
-Implementation status will be documented as the AWS deployment progresses.
+## 📌 Project Scope and Contribution
 
-## 🔒 Security Considerations
+This repository uses an existing open-source PHP and MySQL e-commerce application as its application foundation.
 
-- Never expose database credentials publicly.
-- Use dedicated database users with restricted permissions.
-- Change all development credentials before production deployment.
-- Restrict administrator access.
-- Configure appropriate security groups.
-- Use HTTPS for public production hosting.
+The main focus of this portfolio project is the AWS infrastructure deployment, cloud configuration, hosting, monitoring, security, and operational management.
 
-## 📌 Project Goal
+The original application's source and its applicable MIT License and copyright notice are retained. This project does not claim original authorship of the underlying e-commerce application.
 
-To gain practical experience in deploying an existing web application on AWS, configuring cloud infrastructure, monitoring resources, and applying cloud security and cost-management practices.
+## 📜 License
+
+The underlying application is distributed under the MIT License.
+
+Refer to the `LICENSE` file in this repository for the original copyright notice and license terms.
+
+---
+
+**Project:** Enterprise E-Commerce AWS Deployment  
+**Focus:** AWS Cloud and DevOps Infrastructure
