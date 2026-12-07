@@ -231,11 +231,7 @@ The PHP and MySQL application provides the workload for this project. The work d
 
 The original source attribution, copyright notice, and license are retained in the repository.
 
-## 📜 License
 
-See the `LICENSE` file for the applicable license terms and original copyright notice.
-
----
 
 **Project:** Enterprise E-Commerce AWS Deployment  
-**Focus:** AWS Cloud and DevOps Infrastructure
+
