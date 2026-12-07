@@ -1,15 +1,16 @@
+
 # ☁️ Enterprise E-Commerce AWS Deployment
 
 <div align="center">
 
 <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white" />
 <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" />
-<img src="https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white" />
-<img src="https://img.shields.io/badge/Cloud_Infrastructure-AWS-orange?style=for-the-badge" />
+<img src="https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white" />
+<img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" />
 
-### Deploying an E-Commerce Application on AWS
+### Deploying a PHP E-Commerce Application on AWS
 
-A hands-on AWS project focused on deploying and managing a PHP and MySQL e-commerce workload, with attention to networking, availability, security, monitoring, and cost management.
+A hands-on AWS project where I deployed a PHP and MariaDB e-commerce application and built the cloud environment around it: networking, hosting, load balancing, monitoring, auditing, and cost alerts.
 
 </div>
 
@@ -17,72 +18,109 @@ A hands-on AWS project focused on deploying and managing a PHP and MySQL e-comme
 
 ## 🎯 Project Overview
 
-I am using a PHP-based e-commerce application as the workload for this AWS deployment project. It includes a customer storefront and an administration portal.
+I deployed a PHP-based e-commerce application on AWS and set up the infrastructure it runs on. The application has a customer storefront and separate staff and administrator portals. I did not write the application itself. My work in this project was the cloud side: building the network, hosting the application, putting a load balancer in front of it, and adding monitoring, alerts, auditing, and budget tracking.
 
-My main focus is the infrastructure behind the application: setting up the AWS network, preparing the compute and database environment, configuring access, and working on monitoring and availability.
+The application runs on an Amazon EC2 instance (Amazon Linux 2023) with Apache, PHP 8, and MariaDB. I pull the source code from GitHub and serve it through an Application Load Balancer.
 
-**Project focus:**
-- AWS infrastructure provisioning and configuration
-- Web application hosting on EC2
-- Network architecture using Amazon VPC
-- Load balancing and Auto Scaling
-- Cloud monitoring and security
-- Backup and cost management
+**What I set up:**
+- A custom VPC with public and private subnets across multiple Availability Zones
+- An Internet Gateway, route tables, and security groups
+- An EC2 instance running Apache, PHP 8, and MariaDB
+- An Application Load Balancer with a target group and health checks
+- IAM roles for access control
+- A CloudWatch CPU alarm with SNS email alerts
+- CloudTrail for activity auditing
+- AWS Budgets for cost alerts
 
 ## 🛍️ Application Features
 
 ### Customer Storefront
-- Browse products, categories, and brands.
-- Customer registration and login.
-- Add products to the shopping cart.
-- Manage profile and delivery information.
-- Place orders and view order history.
+- Register, log in, and manage profile and delivery details
+- Browse products, categories, and brands
+- Add items to a shopping cart
+- Place orders, view order history, and cancel eligible orders
 
-### Administration Portal
-- Administrative dashboard.
-- Manage products and inventory.
-- Manage customer orders.
-- Manage user accounts and roles.
-- Monitor inventory and application information.
+### Staff Portal
+- Staff dashboard
+- Manage products, inventory, and customer orders
+- View customer information
+- Manage categories, brands, partners, and team information
+
+### Administrator Portal
+- Administrator dashboard
+- Create, update, and delete users, and manage Admin, Staff, and Client roles
+- Manage products, categories, brands, and orders
+- Monitor inventory and revenue information
 
 ## 💻 Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| PHP 8+ | Backend application |
-| MySQL | Database |
+| PHP 8 | Backend application |
+| MariaDB (MySQL-compatible) | Database |
 | HTML5, CSS3, JavaScript | Frontend |
 | Apache | Web server |
+| Amazon Linux 2023 | Operating system |
+| Git and GitHub | Version control and source code |
 | Amazon EC2 | Application hosting |
 | Amazon VPC | Network isolation |
-| Application Load Balancer | Traffic distribution |
+| Application Load Balancer | Entry point with health checks |
 | AWS IAM | Access management |
 | Amazon CloudWatch | Monitoring |
 | AWS CloudTrail | Activity auditing |
 
-## ☁️ AWS Infrastructure
+## ☁️ AWS Services I Used
 
-The project covers the following AWS services:
-
-| AWS Service | Purpose |
+| AWS Service | What I used it for |
 |---|---|
-| Amazon EC2 | Host the e-commerce application |
-| Amazon VPC | Create an isolated cloud network |
-| Public and Private Subnets | Organize network resources |
-| Internet Gateway | Provide internet connectivity |
-| NAT Gateway | Allow private resources outbound internet access |
-| Application Load Balancer | Distribute incoming application traffic |
-| Auto Scaling | Adjust application capacity |
-| IAM | Manage permissions and access |
-| Security Groups | Control inbound and outbound traffic |
-| Amazon S3 | Store backups and application-related files |
-| Amazon CloudWatch | Monitor infrastructure and metrics |
-| AWS CloudTrail | Track AWS account activity |
-| Amazon SNS | Send notifications and alerts |
-| AWS Budgets | Monitor cloud spending |
-| AWS Cost Explorer | Analyze AWS costs |
+| Amazon EC2 | Hosting the PHP application, Apache, and MariaDB |
+| Amazon VPC | An isolated network for the project |
+| Public and Private Subnets | Organizing network resources across Availability Zones |
+| Internet Gateway | Internet connectivity for public resources |
+| Route Tables | Controlling how traffic is routed |
+| Security Groups | Controlling inbound and outbound traffic |
+| IAM | Managing permissions and access |
+| Application Load Balancer | Receiving HTTP requests and forwarding them to the application |
+| Target Group | Registering the EC2 instance and running health checks |
+| Amazon CloudWatch | Monitoring EC2 metrics and CPU utilization |
+| Amazon SNS | Sending email notifications for alarms |
+| AWS CloudTrail | Recording AWS account activity and API events |
+| AWS Budgets | Tracking spending and sending budget alerts |
 
-*AWS services will be documented as they are implemented. Planned services will not be presented as completed deployments.*
+*NAT Gateway, Auto Scaling, Amazon S3 backups, and AWS Cost Explorer are planned improvements, not part of the current deployment. They are listed under Planned Improvements below.*
+
+## 🛠️ How I Deployed It
+
+1. Pushed the application source code to GitHub.
+2. Created a custom VPC with public and private subnets across multiple Availability Zones.
+3. Attached an Internet Gateway and configured route tables and security groups.
+4. Launched an EC2 instance and installed Apache, PHP 8, and MariaDB.
+5. Deployed the application code, created the database, and imported the SQL file.
+6. Created a target group and an Application Load Balancer, and checked that the target passed its health check.
+7. Set up a CloudWatch alarm on EC2 CPU utilization and subscribed an email address through SNS.
+8. Enabled CloudTrail for activity tracking and created an AWS Budget with alerts.
+
+## ⚖️ Load Balancer and Health Checks
+
+The Application Load Balancer is the public entry point for the application. It receives HTTP requests on its listener and forwards them to the EC2 instance registered in the target group. The target group runs health checks, so the load balancer only sends traffic to a target that is reporting healthy.
+
+At the moment there is one registered EC2 instance, so I used the load balancer for the listener, target group, and health check configuration, not to spread traffic across several servers. Adding a second instance in another Availability Zone is on my list of next steps.
+
+## 📊 Monitoring, Auditing and Cost Control
+
+- **CloudWatch:** an alarm watches EC2 CPU utilization and triggers above 70%, evaluated over a 5-minute period.
+- **SNS:** the alarm sends an email notification to my subscribed address.
+- **CloudTrail:** records account activity and API events.
+- **AWS Budgets:** tracks spending and sends alerts, which matters because the load balancer and other resources are billed while they exist.
+
+## 🔐 Security
+
+- IAM roles and permissions control access to AWS resources.
+- SSH access is restricted to an authorized IP address.
+- HTTP traffic enters through the Application Load Balancer.
+- Security groups limit which traffic can reach the instance.
+- Database credentials are kept in the configuration file and are not committed to the repository.
+- The site currently runs on HTTP. HTTPS is a planned improvement.
 
 ## 🏗️ Planned Deployment Architecture
 
@@ -138,6 +176,17 @@ flowchart TB
 
 *Subnet CIDRs and resource placement are design targets and may be adjusted during implementation. The database hosting option will be documented once selected.*
 
+## 🚀 Planned Improvements
+
+- Add an Auto Scaling Group with a second instance in another Availability Zone
+- Move the database to a private subnet, or to Amazon RDS
+- Add a NAT Gateway for outbound access from private resources
+- Serve the site over HTTPS using AWS Certificate Manager
+- Back up the database to Amazon S3
+- Review spending with AWS Cost Explorer
+- Automate deployments with a GitHub Actions pipeline
+- Describe the infrastructure as code with CloudFormation or Terraform
+
 ## 📂 Project Structure
 
 ```text
@@ -157,7 +206,7 @@ enterprise-ecommerce-aws-deployment/
 
 ## 🗄️ Database
 
-The application uses MySQL with a database named `ecommerce`.
+The application uses a MariaDB database named `ecommerce`, which is compatible with the MySQL SQL file that comes with the application.
 
 SQL file:
 
@@ -175,20 +224,6 @@ Main database tables include:
 - partners
 
 **Important:** The SQL file contains a database-drop statement. Import it only into a fresh test database.
-
-## 🔐 Security and Monitoring
-
-The infrastructure project focuses on:
-
-- IAM permissions and access control.
-- Security group configuration.
-- Public and private subnet separation.
-- CloudTrail activity monitoring.
-- CloudWatch metrics and alarms.
-- SNS notifications.
-- Database credential protection.
-- Backup and recovery planning.
-- AWS cost monitoring.
 
 ## 📌 Project Scope and Contribution
 
