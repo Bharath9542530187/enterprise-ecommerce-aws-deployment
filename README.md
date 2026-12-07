@@ -9,7 +9,7 @@
 
 ### Deploying an E-Commerce Application on AWS
 
-A cloud infrastructure project focused on hosting an existing PHP and MySQL e-commerce application using AWS services, with an emphasis on scalability, availability, security, monitoring, and cost management.
+A hands-on AWS project focused on deploying and managing a PHP and MySQL e-commerce workload, with attention to networking, availability, security, monitoring, and cost management.
 
 </div>
 
@@ -17,9 +17,9 @@ A cloud infrastructure project focused on hosting an existing PHP and MySQL e-co
 
 ## 🎯 Project Overview
 
-This project focuses on deploying an existing PHP-based e-commerce application on Amazon Web Services (AWS).
+I am using a PHP-based e-commerce application as the workload for this AWS deployment project. It includes a customer storefront and an administration portal.
 
-The application provides customer shopping functionality and administrative management. The primary focus of this project is designing, configuring, deploying, and managing the AWS cloud infrastructure required to host the application.
+My main focus is the infrastructure behind the application: setting up the AWS network, preparing the compute and database environment, configuring access, and working on monitoring and availability.
 
 **Project focus:**
 - AWS infrastructure provisioning and configuration
@@ -86,7 +86,7 @@ The project covers the following AWS services:
 
 ## 🏗️ Planned Deployment Architecture
 
-The following diagram represents the target architecture for the project. It is a design plan, not a statement that every resource has already been deployed.
+This is the architecture I am working towards. It shows the planned AWS layout; individual services will be marked as completed in the project documentation only after I configure and test them.
 
 ```mermaid
 flowchart TB
@@ -192,17 +192,13 @@ The infrastructure project focuses on:
 
 ## 📌 Project Scope and Contribution
 
-This repository uses an existing open-source PHP and MySQL e-commerce application as its application foundation.
+The PHP and MySQL application provides the workload for this project. The work documented here focuses on deploying it on AWS and managing the supporting cloud infrastructure, including networking, hosting, security, monitoring, and operations.
 
-The main focus of this portfolio project is the AWS infrastructure deployment, cloud configuration, hosting, monitoring, security, and operational management.
-
-The original application's source and its applicable MIT License and copyright notice are retained. This project does not claim original authorship of the underlying e-commerce application.
+The original source attribution, copyright notice, and license are retained in the repository.
 
 ## 📜 License
 
-The underlying application is distributed under the MIT License.
-
-Refer to the `LICENSE` file in this repository for the original copyright notice and license terms.
+See the `LICENSE` file for the applicable license terms and original copyright notice.
 
 ---
 
