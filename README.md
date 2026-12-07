@@ -235,3 +235,9 @@ The original source attribution, copyright notice, and license are retained in t
 
 **Project:** Enterprise E-Commerce AWS Deployment  
 
+Deployed a PHP 8 e-commerce application on Amazon EC2 (Amazon Linux 2023) with Apache and MariaDB, pulling the source code from GitHub.
+
+Built a custom VPC with public and private subnets across two Availability Zones, route tables, an Internet Gateway, security groups, and IAM roles, with an Application Load Balancer and health-checked target group in front of the instance.
+
+Configured a CloudWatch CPU alarm (70% threshold, 5-minute period) with SNS email alerts, enabled CloudTrail for auditing, and set up AWS Budgets for cost alerts.
+
