@@ -1,5 +1,5 @@
 
-# ☁️ Enterprise E-Commerce AWS Deployment
+# ☁️ Enterprise E-Commerce AWS Deploymen
 
 <div align="center">
 
